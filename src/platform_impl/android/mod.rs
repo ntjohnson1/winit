@@ -385,6 +385,9 @@ impl<T: 'static> EventLoop<T> {
                     MotionAction::Move => Some(event::TouchPhase::Moved),
                     MotionAction::Cancel => Some(event::TouchPhase::Cancelled),
                     _ => {
+                        // Let the platform deliver the event to the view hierarchy instead, e.g.
+                        // hover events, which accessibility services rely on.
+                        input_status = InputStatus::Unhandled;
                         None // TODO mouse events
                     },
                 };
