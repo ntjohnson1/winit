@@ -346,7 +346,14 @@ impl EventLoop {
                         Some(Box::new(motion_event.pointers()))
                     },
                     // TODO mouse events
-                    _ => None,
+                    _ => {
+                        // With `NativeActivity`, unhandled events are passed on to the view
+                        // hierarchy. Hover events from touch exploration must reach it for
+                        // accessibility, so keep reporting them as unhandled even if winit
+                        // starts forwarding them.
+                        input_status = InputStatus::Unhandled;
+                        None
+                    },
                 };
 
                 for pointer in pointers.into_iter().flatten() {
