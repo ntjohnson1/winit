@@ -39,3 +39,7 @@ The migration guide could reference other migration examples in the current
 changelog entry.
 
 ## Unreleased
+
+### Fixed
+
+- On Android, report motion events that winit doesn't handle, such as hover events, as unhandled, so that with `NativeActivity` the view hierarchy and accessibility services receive them.
