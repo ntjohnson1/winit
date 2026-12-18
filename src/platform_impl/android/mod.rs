@@ -385,8 +385,10 @@ impl<T: 'static> EventLoop<T> {
                     MotionAction::Move => Some(event::TouchPhase::Moved),
                     MotionAction::Cancel => Some(event::TouchPhase::Cancelled),
                     _ => {
-                        // Let the platform deliver the event to the view hierarchy instead, e.g.
-                        // hover events, which accessibility services rely on.
+                        // With `NativeActivity`, unhandled events are passed on to the view
+                        // hierarchy. Hover events from touch exploration must reach it for
+                        // accessibility, so keep reporting them as unhandled even if winit
+                        // starts forwarding them.
                         input_status = InputStatus::Unhandled;
                         None // TODO mouse events
                     },
