@@ -44,6 +44,9 @@ changelog entry.
 
 ### Fixed
 
+- On Android, report motion events that winit doesn't handle, such as hover
+  events, as unhandled, so that with `NativeActivity` the view hierarchy and
+  accessibility services receive them.
 - On macOS, fix `ActiveEventLoop::start_drag` starting a drag that never runs, after which the next call panicked.
 - On Wayland, fix minimum and maximum size hints being off by the client-side decoration borders, and being lost when toggling `Window::set_resizable`.
 - On Wayland, fix sizes with resize increments not being the minimum surface size plus whole increments, including when an interactive resize ends, and a panic on a zero increment.

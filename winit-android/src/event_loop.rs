@@ -346,7 +346,12 @@ impl EventLoop {
                         Some(Box::new(motion_event.pointers()))
                     },
                     // TODO mouse events
-                    _ => None,
+                    _ => {
+                        // Let the platform deliver the event to the view hierarchy instead, e.g.
+                        // hover events, which accessibility services rely on.
+                        input_status = InputStatus::Unhandled;
+                        None
+                    },
                 };
 
                 for pointer in pointers.into_iter().flatten() {
